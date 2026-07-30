@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blooming Heart ❤️</title>
+
+<style>
+html,body{
+    margin:0;
+    overflow:hidden;
+    background:#000;
+}
+canvas{
+    display:block;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="c"></canvas>
+
+<script>
+const canvas=document.getElementById("c");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+}
+resize();
+window.onresize=resize;
+
+const colors=[
+"#ff0040","#ff0080","#ff4040",
+"#00ffff","#00ff66","#ffff00",
+"#ff9900","#ff66ff","#ffffff"
+];
+
+let i=0;
+
+function draw(){
+
+if(i>720)return;
+
+let a=i*0.5*Math.PI/180;
+
+let x=16*Math.pow(Math.sin(a),3);
+let y=13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a);
+
+x*=18;
+y*=18;
+
+x+=canvas.width/2;
+y=canvas.height/2-y;
+
+ctx.strokeStyle=colors[Math.floor(Math.random()*colors.length)];
+
+for(let k=0;k<8;k++){
+
+ctx.beginPath();
+ctx.moveTo(x,y);
+
+let ang=k*Math.PI/4;
+
+ctx.lineTo(
+x+8*Math.cos(ang),
+y+8*Math.sin(ang)
+);
+
+ctx.stroke();
+
+}
+
+i++;
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+</script>
+
+</body>
+</html>
